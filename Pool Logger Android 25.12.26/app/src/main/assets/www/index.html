@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F5C8B">
+<title>Pool Logger</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div id="barTitle">Pool Logger</div>
+  <div id="barRight"></div>
+</header>
+<div id="barStatus"></div>
+<main id="view"></main>
+<nav id="actions"></nav>
+
+<div id="modal" class="hidden" role="dialog" aria-modal="true">
+  <div class="modalBox">
+    <div id="modalTitle"></div>
+    <div id="modalText"></div>
+    <div id="modalExtra"></div>
+    <div class="modalBtns">
+      <button id="modalNo" class="btn secondary">No</button>
+      <button id="modalYes" class="btn primary">Yes</button>
+    </div>
+    <div class="hint">Button: short press = Yes · other button = No</div>
+  </div>
+</div>
+
+<div id="camera" class="hidden">
+  <video id="video" playsinline muted autoplay></video>
+  <div id="camLabel"></div>
+  <div class="camBtns">
+    <button id="camClose" class="btn secondary">Close</button>
+    <button id="camSnap" class="btn primary">Take photo</button>
+  </div>
+</div>
+
+<div id="alarm" class="hidden">
+  <div id="alarmTitle">STOP</div>
+  <div id="alarmText"></div>
+  <button id="alarmSilence" class="btn secondary">Silence 60 s</button>
+</div>
+
+<div id="listening" class="hidden">Listening…</div>
+<div id="toast" class="hidden"></div>
+<input id="fileFallback" type="file" accept="image/*" capture="environment" class="hidden">
+
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
